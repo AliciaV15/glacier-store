@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getProducts } from './services/api';
+import ProductCard from './components/ProductCard';
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -28,7 +29,7 @@ export default function App() {
 
       <section className="grid">
         {products.map((product) => (
-          <p key={product.id}>{product.title}</p>
+          <ProductCard key={product.id} product={product} />
         ))}
       </section>
     </main>
