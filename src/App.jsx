@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import Hero from "./components/Hero";
 import { getProducts } from "./services/api";
 import ProductCard from "./components/ProductCard";
 import Filters from "./components/Filters";
 import { CATEGORIES } from "./utils/categories";
 import { useCart } from "./context/CartContext";
 import CartDrawer from "./components/CartDrawer";
+import CheckoutModal from "./components/CheckoutModal";
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -13,6 +15,7 @@ export default function App() {
   const [category, setCategory] = useState("All");
   const { count } = useCart();
   const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -38,6 +41,12 @@ export default function App() {
     return inCategory && matches;
   });
 
+  function shopCategory(name) {
+    setCategory(name);
+    setSearch("");
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <>
       <header className="navbar">
@@ -48,25 +57,8 @@ export default function App() {
           </button>
         </div>
       </header>
-
       <main className="container">
-        <section className="hero">
-          <div>
-            <h1>Gear with a clear view</h1>
-            <p>
-              Electronics, jewelry and clothing in one place, picked for
-              everyday use.
-            </p>
-            <a className="btn-dark" href="#catalog">
-              Explore products
-            </a>
-          </div>
-          <div className="stage" aria-hidden="true">
-            <span className="glass glass--a"></span>
-            <span className="glass glass--b"></span>
-            <span className="glass glass--c"></span>
-          </div>
-        </section>
+        <Hero products={products} onShop={shopCategory} />
 
         <div className="band">
           <div>
@@ -93,6 +85,10 @@ export default function App() {
         {status === "error" && (
           <p>We couldn't load the products. Reload the page.</p>
         )}
+        
+        {status === "ready" && visible.length === 0 && (
+          <p role="status">No products match your search.</p>
+        )}
 
         <section className="grid">
           {visible.map((product) => (
@@ -100,7 +96,18 @@ export default function App() {
           ))}
         </section>
       </main>
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <CartDrawer
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        onCheckout={() => {
+          setCartOpen(false);
+          setCheckoutOpen(true);
+        }}
+      />
+      <CheckoutModal
+        open={checkoutOpen}
+        onClose={() => setCheckoutOpen(false)}
+      />{" "}
     </>
   );
 }
