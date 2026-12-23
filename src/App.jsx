@@ -4,6 +4,7 @@ import ProductCard from "./components/ProductCard";
 import Filters from "./components/Filters";
 import { CATEGORIES } from "./utils/categories";
 import { useCart } from "./context/CartContext";
+import CartDrawer from "./components/CartDrawer";
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -11,6 +12,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const { count } = useCart();
+  const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,7 +43,7 @@ export default function App() {
       <header className="navbar">
         <div className="container navbar__inner">
           <strong className="logo">glacier</strong>
-          <button className="cart-button">
+          <button className="cart-button" onClick={() => setCartOpen(true)}>
             Cart <span className="count">{count}</span>
           </button>
         </div>
@@ -98,6 +100,7 @@ export default function App() {
           ))}
         </section>
       </main>
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </>
   );
 }
