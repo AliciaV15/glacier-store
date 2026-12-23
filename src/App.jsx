@@ -3,7 +3,7 @@ import { getProducts } from "./services/api";
 import ProductCard from "./components/ProductCard";
 import Filters from "./components/Filters";
 import { CATEGORIES } from "./utils/categories";
-import { useCart } from './context/CartContext';
+import { useCart } from "./context/CartContext";
 
 export default function App() {
   const [products, setProducts] = useState([]);
@@ -49,9 +49,36 @@ export default function App() {
 
       <main className="container">
         <section className="hero">
-          <h1>Gear with a clear view</h1>
-          <p>Electronics, jewelry and clothing in one place.</p>
+          <div>
+            <h1>Gear with a clear view</h1>
+            <p>
+              Electronics, jewelry and clothing in one place, picked for
+              everyday use.
+            </p>
+            <a className="btn-dark" href="#catalog">
+              Explore products
+            </a>
+          </div>
+          <div className="stage" aria-hidden="true">
+            <span className="glass glass--a"></span>
+            <span className="glass glass--b"></span>
+            <span className="glass glass--c"></span>
+          </div>
         </section>
+
+        <div className="band">
+          <div>
+            <strong>Free shipping on orders over $100</strong>
+            <span>Prices in USD. Taxes are calculated at checkout.</span>
+          </div>
+          <a className="btn-glass" href="#catalog">
+            Start shopping
+          </a>
+        </div>
+
+        <h2 className="section-title" id="catalog">
+          The catalog
+        </h2>
 
         <Filters
           search={search}
